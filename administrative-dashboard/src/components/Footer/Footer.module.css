@@ -1,0 +1,20 @@
+.authFooter {
+    margin-top: 24px;
+    padding-top: 20px;
+
+    border-top: 1px solid #E8E9EC;
+
+    color: #737983;
+    font-size: 13px;
+    text-align: center;
+}
+
+/* Copyright */
+
+.copyright {
+    margin: 24px 0 0;
+
+    color: #9298A1;
+    font-size: 12px;
+    text-align: center;
+}

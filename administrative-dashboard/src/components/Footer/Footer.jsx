@@ -1,9 +1,10 @@
-
+import styles from './Footer.module.css'
 function Footer(){
     return (
         <footer>
-            <p>{new Date().getFullYear()}</p>
-
+            <p className={styles.copyright}>
+                    © {new Date().getFullYear()} MyOffice
+            </p>
         </footer>
     );
 }

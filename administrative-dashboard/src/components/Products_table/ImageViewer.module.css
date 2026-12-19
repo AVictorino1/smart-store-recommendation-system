@@ -1,0 +1,90 @@
+.overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 2000;
+    background: rgba(0, 0, 0, 0.85);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+
+.closeButton {
+    position: absolute;
+    top: 18px;
+    right: 24px;
+    z-index: 2;
+    border: none;
+    background: transparent;
+    color: white;
+    font-size: 38px;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.zoomControls {
+    position: absolute;
+    bottom: 24px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 14px;
+    border-radius: 10px;
+    background: rgba(30, 30, 30, 0.9);
+    color: white;
+}
+
+.zoomControls button {
+    border: none;
+    border-radius: 5px;
+    padding: 6px 10px;
+    cursor: pointer;
+}
+
+.zoomControls button:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+.viewer {
+    width: 85vw;
+    height: 80vh;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    overflow: hidden;
+    position: relative;
+
+    flex-shrink: 0;
+    min-width: 0;
+}
+
+.image {
+    display: block;
+
+    max-width: 100%;
+    max-height: 100%;
+
+    object-fit: contain;
+    transform-origin: center;
+
+    transition: transform 0.15s ease;
+
+    user-select: none;
+    -webkit-user-drag: none;
+    touch-action: none;
+
+    flex-shrink: 0;
+}
+
+.zoomedImage {
+    cursor: grab;
+}
+
+.dragging {
+    cursor: grabbing;
+    transition: none;
+}
+

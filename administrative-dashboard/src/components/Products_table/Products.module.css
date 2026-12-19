@@ -1,3 +1,163 @@
+.rightControls {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.toolbarActions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 16px;
+}
+
+.actionDivider {
+    display: block;
+    flex: 0 0 1px;
+
+    height: 24px;
+    align-self: center;
+
+    margin: 0;
+    padding: 0;
+
+    background-color: #B8BEC8;
+}
+
+.toolbar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+
+
+.filterWrapper,
+.sortWrapper,
+.exportRow {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+/* FILTRAR Y ORDENAR */
+
+.iconButton {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    height: 36px;
+    padding: 0 12px;
+    box-sizing: border-box;
+
+    border: 1px solid #E1E3E8;
+    border-radius: 7px;
+
+    background: #FFFFFF;
+    color: #555B65;
+
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 500;
+
+    cursor: pointer;
+    white-space: nowrap;
+
+    transition: background-color 0.15s ease,
+                border-color 0.15s ease,
+                color 0.15s ease;
+}
+
+.iconButton:hover,
+.iconButtonActive {
+    background: #F6F7F8;
+    border-color: #C9CDD4;
+    color: #202124;
+}
+
+.iconButton svg {
+    font-size: 15px;
+}
+
+/* EXPORTAR */
+
+.exportRow > * {
+    height: 36px;
+}
+
+/* PUBLICAR */
+
+.publishButton {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    height: 36px;
+    padding: 0 14px;
+    box-sizing: border-box;
+
+    border: 1px solid #5B5BD6;
+    border-radius: 7px;
+
+    background: #5B5BD6;
+    color: #FFFFFF;
+
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+
+    cursor: pointer;
+    white-space: nowrap;
+
+    transition: background-color 0.15s ease,
+                border-color 0.15s ease;
+}
+
+.publishButton:hover {
+    background: #4B4BC4;
+    border-color: #4B4BC4;
+}
+
+.publishButton:active {
+    background: #4141AD;
+    border-color: #4141AD;
+}
+
+.publishButton:focus-visible {
+    outline: 2px solid rgba(91, 91, 214, 0.35);
+    outline-offset: 3px;
+}
+
+.publishIcon {
+    font-size: 15px;
+    color: currentColor;
+}
+
+.publishCount {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-width: 19px;
+    height: 19px;
+    padding: 0 4px;
+    box-sizing: border-box;
+
+    border-radius: 5px;
+    background: rgba(255, 255, 255, 0.2);
+    color: #FFFFFF;
+
+    font-size: 11px;
+    font-weight: 600;
+}
+
+
+
+
+
 .divtabla{
     padding: 0px;
     font-family: system-ui;
@@ -41,32 +201,9 @@
     font-weight: 600;
 }
 
-/* --- Barra de herramientas (Ordenar / Filtros) --- */
-.toolbar {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-}
 
-.iconButton {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 38px;
-    height: 38px;
-    border-radius: 12px;
-    border: 1px solid rgb(235, 235, 235);
-    background-color: rgba(39, 27, 80, 0.06);
-    color: rgb(60, 60, 60);
-    font-size: 16px;
-    cursor: pointer;
-    transition: background-color 0.2s, color 0.2s;
-}
 
-.iconButton:hover {
-    background-color: rgba(39, 27, 80, 0.12);
-    color: rgb(39, 27, 80);
-}
+
 
 /* --- Tarjeta contenedora de la tabla --- */
 .tableCard {
@@ -94,6 +231,7 @@
 
 .td{
     text-align: center;
+    
 }
 
 .th:first-child{
@@ -141,6 +279,7 @@
 .descriptionCell {
     text-align: left;
     max-width: 280px;
+    width: 280px;
 }
 
 .descriptionTruncated {
@@ -148,8 +287,12 @@
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
+
 }
 
+.tdPrice{
+    white-space: nowrap;
+}
 .descriptionFull {
     display: block;
     white-space: normal;
@@ -170,7 +313,6 @@
 .descriptionCell:hover .descToggleHover {
     display: block;
 }
-
 .descToggle {
     display: block;
     border: none;
@@ -194,11 +336,7 @@
 }
 
 
-.rightControls {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-}
+
 
 .selectionCount {
     font-size: 13px;
@@ -206,58 +344,13 @@
     color: rgb(39, 27, 80);
 }
 
-.publishWrapper {
-    position: relative;
-}
 
-.publishButton {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    padding: 9px 18px;
-    border-radius: 20px;
-    border: none;
-    background-color: rgb(39, 27, 80);
-    color: white;
-    font-size: 16px;
-    font-weight: 600;
-    cursor: pointer;
-    transition: background-color 0.2s;
-    
-}
-
-.publishButton:hover:not(:disabled) {
-    background-color: rgb(58, 40, 116);
-}
-
-.publishButton:disabled {
-    background-color: rgb(220, 220, 220);
-    color: rgb(160, 160, 160);
-    cursor: not-allowed;
-}
 
 .channelIcon {
     font-size: 15px;
 }
 
-.publishTooltip {
-    display: none;
-    position: absolute;
-    top: calc(100% + 8px);
-    right: 0;
-    width: 200px;
-    background-color: rgb(40, 40, 40);
-    color: white;
-    font-size: 12px;
-    padding: 8px 12px;
-    border-radius: 8px;
-    z-index: 20;
-    text-align: center;
-}
 
-.publishWrapper:hover .publishTooltip {
-    display: block;
-}
 
 
 .image_logo{
@@ -268,4 +361,326 @@
     background-color: rgb(240, 240, 240);
 }
 
+.imagePreviewButton {
+    display: block;
+    padding: 0;
+    border: none;
+    background: transparent;
+    cursor: zoom-in;
+}
 
+.imagePreviewButton:hover img {
+    opacity: 0.85;
+}
+
+.imageCellWrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+}
+
+.publishedBadge {
+    display: flex;
+    gap: 4px;
+    align-items: center;
+}
+
+.badgeIcon {
+    font-size: 13px;
+    color: rgb(100, 100, 100);
+}
+
+.outOfStockBadge {
+    font-size: 10px;
+    font-weight: 600;
+    color: rgb(200, 50, 50);
+    background: rgba(200, 50, 50, 0.08);
+    padding: 2px 6px;
+    border-radius: 4px;
+}
+
+.availableBadge{
+    font-size: 10px;
+    font-weight: 600;
+    color: rgb(50, 200, 117);
+    background: rgba(50, 200, 95, 0.08);
+    padding: 2px 6px;
+    border-radius: 4px;
+}
+
+
+/* Contenedor del botón y del menú desplegable */
+
+
+
+/* Ventana desplegable */
+.sortMenu {
+    position: absolute;
+    top: calc(100% + 10px);
+    right: 0;
+    width: 270px;
+    background-color: white;
+    border: 1px solid rgb(235, 235, 235);
+    border-radius: 16px;
+    box-shadow: 0 8px 28px rgba(0, 0, 0, 0.12);
+    z-index: 100;
+    overflow: hidden;
+    color: rgb(50, 50, 50);
+}
+
+/* Encabezado */
+.sortMenuHeader {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 16px;
+    border-bottom: 1px solid rgb(240, 240, 240);
+}
+
+.sortMenuTitle {
+    font-size: 14px;
+    font-weight: 700;
+    color: rgb(39, 27, 80);
+}
+
+.sortClose {
+    border: none;
+    background: transparent;
+    color: rgb(120, 120, 120);
+    font-size: 24px;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.sortClose:hover {
+    color: rgb(39, 27, 80);
+}
+
+/* Lista de opciones */
+.sortOptions {
+    display: flex;
+    flex-direction: column;
+    padding: 6px;
+}
+
+.sortOption {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 11px 10px;
+    border-radius: 9px;
+    font-size: 13px;
+    cursor: pointer;
+    transition: background-color 0.15s, color 0.15s;
+}
+
+.sortOption:hover {
+    background-color: rgba(39, 27, 80, 0.05);
+}
+
+.sortOptionSelected {
+    background-color: rgba(39, 27, 80, 0.08);
+    color: rgb(39, 27, 80);
+    font-weight: 600;
+}
+
+.sortOption input[type="radio"] {
+    margin: 0;
+    accent-color: rgb(39, 27, 80);
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+/* Pie del menú */
+.sortMenuFooter {
+    padding: 10px 16px;
+    border-top: 1px solid rgb(240, 240, 240);
+}
+
+.sortReset {
+    padding: 0;
+    border: none;
+    background: transparent;
+    color: rgb(100, 100, 100);
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.sortReset:hover {
+    color: rgb(39, 27, 80);
+}
+
+
+
+/* Ventana de filtros */
+.filterMenu {
+    position: absolute;
+    top: calc(100% + 10px);
+    right: 0;
+    width: 290px;
+    background: white;
+    border: 1px solid rgb(235, 235, 235);
+    border-radius: 16px;
+    box-shadow: 0 8px 28px rgba(0, 0, 0, 0.12);
+    z-index: 100;
+    overflow: hidden;
+    color: rgb(50, 50, 50);
+}
+
+.filterMenuHeader {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 16px;
+    border-bottom: 1px solid rgb(240, 240, 240);
+}
+
+.filterMenuTitle {
+    font-size: 14px;
+    font-weight: 700;
+    color: rgb(39, 27, 80);
+}
+
+.filterClose {
+    border: none;
+    background: transparent;
+    color: rgb(120, 120, 120);
+    font-size: 24px;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.filterMenuBody {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    padding: 16px;
+}
+
+.filterGroup {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.filterLabel {
+    font-size: 12px;
+    font-weight: 700;
+    color: rgb(75, 75, 75);
+}
+
+.filterInputs {
+    display: flex;
+    gap: 8px;
+}
+
+.filterInputs input {
+    box-sizing: border-box;
+    width: 50%;
+    min-width: 0;
+    padding: 9px 10px;
+    border: 1px solid rgb(225, 225, 225);
+    border-radius: 8px;
+    outline: none;
+    font: inherit;
+    font-size: 12px;
+}
+
+.filterInputs input:focus {
+    border-color: rgb(100, 80, 160);
+    box-shadow: 0 0 0 2px rgba(39, 27, 80, 0.08);
+}
+
+.filterCheckbox {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+.filterCheckbox input {
+    accent-color: rgb(39, 27, 80);
+}
+
+.filterMenuFooter {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 12px 16px;
+    border-top: 1px solid rgb(240, 240, 240);
+}
+
+.filterReset {
+    border: none;
+    background: transparent;
+    color: rgb(100, 100, 100);
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.filterReset:hover {
+    color: rgb(39, 27, 80);
+}
+
+.filterApply {
+    border: none;
+    border-radius: 9px;
+    padding: 9px 13px;
+    background: rgb(39, 27, 80);
+    color: white;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.filterApply:hover {
+    background: rgb(58, 40, 116);
+}
+
+
+
+
+
+
+
+
+.statusCell {
+    height: 350px;
+    text-align: center;
+}
+
+.statusContainer {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    font-size: 20px;
+    color: #666;
+}
+
+.spinner {
+    width: 65px;
+    height: 65px;
+    border: 4px solid #e5e7eb;
+    border-top: 4px solid rgb(39, 27, 80);;
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.errorMessage {
+    color: #dc2626;
+    font-weight: 500;
+    font-size: 20px;
+}

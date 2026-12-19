@@ -1,43 +1,64 @@
+
 /* SearchBar.module.css */
+
 .wrapper {
     display: flex;
     justify-content: center;
     width: 100%;
+    min-width: 0;
 }
 
 .searchBar {
     display: flex;
     align-items: center;
-    gap: 12px;
+    gap: 11px;
+
     width: 100%;
-    max-width: 720px;
-    padding: 12px 20px;
-    border-radius: 24px;
-    border: 1px solid rgb(218, 220, 224);
-    background-color: rgb(241, 243, 244);
-    transition: background-color 0.2s, box-shadow 0.2s;
+    max-width: 760px;
+    box-sizing: border-box;
+
+    padding: 10px 15px;
+
+    border-radius: 8px;
+    border: 1px solid #E5E7EB;
+    background-color: #F6F7F8;
+
+    transition:
+        background-color 0.15s ease,
+        border-color 0.15s ease,
+        box-shadow 0.15s ease;
 }
 
 .searchBar:focus-within {
-    background-color: rgb(255, 255, 255);
-    box-shadow: 0 1px 6px rgba(32, 33, 36, 0.28);
+    background-color: #FFFFFF;
+    border-color: #B7B7E8;
+    box-shadow: 0 0 0 3px rgba(91, 91, 214, 0.08);
 }
 
 .icon {
-    font-size: 18px;
-    color: rgb(95, 99, 104);
+    font-size: 17px;
+    color: #8A8F98;
     flex-shrink: 0;
+    cursor: pointer;
+    transition: color 0.15s ease;
+}
+
+.iconActive {
+    color: #5B5BD6;
 }
 
 .input {
     flex: 1;
+    min-width: 0;
     border: none;
     outline: none;
     background: transparent;
-    font-size: 15px;
-    color: rgb(32, 33, 36);
+
+    font-family: inherit;
+    font-size: 14px;
+    color: #202124;
 }
 
 .input::placeholder {
-    color: rgb(95, 99, 104);
+    color: #9297A1;
 }

@@ -11,12 +11,15 @@ class Product(BaseModel):
     color: str
     style: str
     fit: str
+    size:str
     usage: str
     description: str
     tags: str
     brand: Optional[str] = None
     price: float
     image_url: Optional[str] = None
+    stock: Optional[int] = 0
+    published_on: Optional[str] = "[]"
 
     @field_validator("category")
     def not_empty(cls,value):
@@ -45,13 +48,29 @@ class ProductUpdate(BaseModel):
     style: Optional[str] = None
     fit: Optional[str] = None
     usage: Optional[str] = None
+    size: Optional[str] = None
     description: Optional[str] = None
     tags: Optional[str] = None
     brand: Optional[str] = None
     price: Optional[float] = None
     image_url: Optional[str] = None
+    stock: Optional[int] = None
+    published_on: Optional[str] = None
+    
 
 class RegeneratedModel(BaseModel):
     product: Product
     fields: list
+
+
+class Business(BaseModel):
+    business_name: Optional[str] = None
+    business_type: Optional[str] = None
+    payment_methods: Optional[str] = None
+    shipping_info: Optional[str] = None
+    return_policy: Optional[str] = None
+    schedule: Optional[str] = None
+    contact: Optional[str] = None
+    welcome_message: Optional[str] = None
+    trigger_fields: Optional[str] = None
 

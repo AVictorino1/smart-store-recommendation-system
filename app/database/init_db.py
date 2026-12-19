@@ -423,7 +423,7 @@ def init_db(DB_PATH):
                     }
                 }
             }
-
+    
     #insert_data(categories, cursor, conn)
     insert_business_info(cursor, conn)
     cursor.execute("SELECT * FROM products;")
@@ -626,9 +626,131 @@ def populate_business_fields(DB_PATH):
     conn.close()
     print("Campos actualizados")
 
+
+def migrate_add_stock_and_published(DB_PATH):
+    conn = sqlite3.connect(DB_PATH)
+    cursor = conn.cursor()
+
+    for column, definition in [
+        ("stock", "INTEGER DEFAULT 0"),
+        ("published_on", "TEXT DEFAULT '[]'")
+    ]:
+        try:
+            cursor.execute(f"ALTER TABLE products ADD COLUMN {column} {definition}")
+            print(f"Column {column} added")
+        except sqlite3.OperationalError as e:
+            print(f"{column}: {e}")
+
+    conn.commit()
+    conn.close()
+
+def migrate_add_size(DB_PATH):
+    conn = sqlite3.connect(DB_PATH)
+    cursor = conn.cursor()
+
+    for column, definition in [
+        ("size", "TEXT DEFAULT M")
+    ]:
+        try:
+            cursor.execute(f"ALTER TABLE products ADD COLUMN {column} {definition}")
+            print(f"Column {column} added")
+        except sqlite3.OperationalError as e:
+            print(f"{column}: {e}")
+
+    conn.commit()
+    conn.close()
+
+
+def migrate_multitenancy(DB_PATH):
+    conn = sqlite3.connect(DB_PATH)
+    cursor = conn.cursor()
+
+    try:
+        cursor.execute("PRAGMA foreign_keys = ON")
+
+        def get_columns(table):
+            cursor.execute(f"PRAGMA table_info({table})")
+            return {row[1] for row in cursor.fetchall()}
+
+        # 1. Identificar el negocio de prueba existente
+        cursor.execute(
+            "SELECT id FROM business_info ORDER BY id LIMIT 1"
+        )
+        business = cursor.fetchone()
+
+        if business is None:
+            raise Exception(
+                "No existe ningún negocio en business_info. "
+                "Inicializa primero la base de datos."
+            )
+
+        default_business_id = business[0]
+
+        # 2. Añadir owner_id a business_info
+        if "owner_id" not in get_columns("business_info"):
+            cursor.execute(
+                "ALTER TABLE business_info ADD COLUMN owner_id TEXT"
+            )
+
+        # 3. Añadir business_id a products
+        if "business_id" not in get_columns("products"):
+            cursor.execute("""
+                ALTER TABLE products
+                ADD COLUMN business_id INTEGER
+                REFERENCES business_info(id)
+            """)
+
+        # 4. Añadir business_id a conversation_history
+        if "business_id" not in get_columns("conversation_history"):
+            cursor.execute("""
+                ALTER TABLE conversation_history
+                ADD COLUMN business_id INTEGER
+                REFERENCES business_info(id)
+            """)
+
+        # 5. Asociar los registros actuales al negocio de prueba
+        cursor.execute("""
+            UPDATE products
+            SET business_id = ?
+            WHERE business_id IS NULL
+        """, (default_business_id,))
+
+        cursor.execute("""
+            UPDATE conversation_history
+            SET business_id = ?
+            WHERE business_id IS NULL
+        """, (default_business_id,))
+
+        # 6. Índices para mejorar las consultas por negocio
+        cursor.execute("""
+            CREATE INDEX IF NOT EXISTS idx_products_business_id
+            ON products(business_id)
+        """)
+
+        cursor.execute("""
+            CREATE INDEX IF NOT EXISTS idx_conversations_business_id
+            ON conversation_history(business_id)
+        """)
+
+        cursor.execute("""
+            CREATE INDEX IF NOT EXISTS idx_business_owner_id
+            ON business_info(owner_id)
+        """)
+
+        conn.commit()
+
+        print("Migración multi-tenant completada.")
+        print(f"Negocio de prueba conservado: {default_business_id}")
+
+    except Exception:
+        conn.rollback()
+        raise
+
+    finally:
+        conn.close()
+
 if __name__ == "__main__":
-    migrate_business_info(DB_PATH)
-    populate_business_fields(DB_PATH)
+    migrate_multitenancy(DB_PATH)
 
 
 

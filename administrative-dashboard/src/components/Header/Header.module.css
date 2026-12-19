@@ -1,104 +1,229 @@
-.Header{
-    border-radius: 23px;
+
+.Header {
     width: 100%;
-    display: flex;
-    flex-direction: column;
     position: fixed;
     top: 0;
     left: 0;
     height: 64px;
+    z-index: 100;
     pointer-events: none;
 }
 
-.Header h1{
-    color: white;
-    margin: 0;
-    text-align: left;
-    font-size: 16px;
-    letter-spacing: -0.5px;
-}
+/* ---------- top bar ---------- */
 
-
-.Header .topBar{
+.topBar {
     pointer-events: auto;
+    display: grid;
+    grid-template-columns: minmax(220px, 1fr) minmax(420px, 760px) minmax(220px, 1fr);
+    align-items: center;
+    height: 64px;
+    padding: 0 24px;
+    box-sizing: border-box;
+    background: #FFFFFF;
+    border-bottom: 1px solid #E8E9EC;
+    white-space: nowrap;
 }
 
-.Header .menu{
-    background-color: rgba(39, 27, 80, 0.089);
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    justify-self: start;
+}
+
+.logoMark {
+    width: 30px;
+    height: 30px;
+    border-radius: 7px;
+    background: #5B5BD6;
+    color: #FFFFFF;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 15px;
+}
+
+.brandName {
+    color: #202124;
+    font-size: 19px;
+    font-weight: 650;
+    letter-spacing: -0.4px;
+}
+
+.rightGroup {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    justify-self: end;
+}
+
+.channels {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding-right: 18px;
+    border-right: 1px solid #E8E9EC;
+}
+
+.channel {
+    position: relative;
+    width: 28px;
+    height: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    color: #9CA3AF;
+    background: transparent;
+    transition: color 0.15s ease;
+}
+
+.channelOn {
+    color: #374151;
+}
+
+.channelDot {
+    position: absolute;
+    right: -2px;
+    bottom: 0;
+    box-sizing: border-box;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #D1D5DB;
+    border: 1.5px solid #FFFFFF;
+}
+
+.channelOn .channelDot {
+    background: #16A36A;
+}
+
+/* ---------- sidebar ---------- */
+
+.menu {
+    background: #FFFFFF;
     width: 220px;
-    height: 100vh;
-    border-radius: 0 0 0 23px;
+    height: calc(100vh - 64px);
+    border-right: 1px solid #E8E9EC;
     position: fixed;
     top: 64px;
     left: 0;
     pointer-events: auto;
-}
-
-.Header .main_dashboard{
-    font-family: system-ui;
-    font-weight: 500;
-
-}
-
-.Header ul{
-    list-style-type: none;
-    margin: 0;
-    padding: 20px 0;
-    overflow: hidden;
-    justify-content: flex-start;
-    display: flex;
-    flex-direction: column;
-
-}
-
-.Header ul li{
-    float: none;
-    padding: 0 20px;
-    width: 100%;
-    box-sizing: border-box;
-}
-
-.Header ul li a{
-    color: rgba(0, 0, 0, 0.842);
-    display: flex;
-    align-items: center;
-
-    gap: 8px;
-    padding: 14px 16px;
-    text-decoration: none;
-    margin: 6px 0;
-}
-
-.Header ul li a:hover{
-    color: white;
-    background-color: rgba(39, 27, 80, 0.089);
-    border-radius: 50px;
-}
-
-.Header ul li a:active{
-    background-color: rgb(39, 27, 80);
-}
-
-.Header ul li a:focus{
-    background-color: rgba(39, 27, 80, 0.473);
-    color: rgb(39, 27, 80);
-    border-radius: 50px;
-}
-
-.topBar {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    background-color: rgb(39, 27, 80);
-    padding: 0 20px;
-    height: 64px;
     box-sizing: border-box;
 }
 
 .newButtonWrapper {
-    padding: 16px 20px 0;
+    padding: 20px 16px 0;
+}
+
+.navList {
+    list-style: none;
+    margin: 0;
+    padding: 24px 0;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    font-family: inherit;
+    font-weight: 500;
+}
+
+.navItem {
+    padding: 0 12px;
+    box-sizing: border-box;
+}
+
+.navLink {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    box-sizing: border-box;
+    margin: 0;
+    padding: 10px 12px;
+    border: none;
+    border-radius: 7px;
+    background: transparent;
+    color: #555B65;
+    font: inherit;
+    font-size: 14px;
+    text-align: left;
+    cursor: pointer;
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.navLink:hover {
+    background: #F5F5FA;
+    color: #292943;
+}
+
+.navLink:focus-visible {
+    outline: 2px solid rgba(91, 91, 214, 0.45);
+    outline-offset: 2px;
+}
+
+.navLink[aria-current="page"],
+.navLink[aria-current="page"]:hover {
+    background: #F0F0FC;
+    color: #4F4FC4;
+    font-weight: 600;
 }
 
 .navIcon {
     font-size: 16px;
+    flex-shrink: 0;
+}
+
+
+
+.userMenu {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.userButton {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 6px;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    border-radius: 50%;
+}
+
+.userButton:hover {
+    background-color: #f3f4f6;
+}
+
+.dropdown {
+    position: absolute;
+    top: calc(100% + 10px);
+    right: 0;
+    min-width: 170px;
+    background-color: white;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    padding: 6px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.10);
+    z-index: 1000;
+}
+
+.dropdownItem {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    padding: 10px 12px;
+    border: none;
+    border-radius: 6px;
+    background: transparent;
+    color: #374151;
+    font-size: 0.9rem;
+    text-align: left;
+    cursor: pointer;
+}
+
+.dropdownItem:hover {
+    background-color: #f3f4f6;
+    color: #dc2626;
 }

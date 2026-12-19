@@ -1,17 +1,26 @@
+
 /* UserIcon.module.css */
+
 .userIcon {
     display: flex;
     align-items: center;
     justify-content: center;
-    width: 40px;
-    height: 40px;
+    width: 36px;
+    height: 36px;
     border-radius: 50%;
-    background-color: rgba(255, 255, 255, 0.15);
+    background-color: #F3F4F6;
+    border: 1px solid #E5E7EB;
     cursor: pointer;
     flex-shrink: 0;
+    transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.userIcon:hover {
+    background-color: #E9EAF0;
+    border-color: #D1D5DB;
 }
 
 .icon {
-    font-size: 30px;
-    color: white;
+    font-size: 23px;
+    color: #4B5563;
 }

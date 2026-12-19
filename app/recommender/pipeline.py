@@ -103,10 +103,11 @@ def search_by_text(query: str, k: int = 3, filters: dict = None):
         real_id = df.loc[real_idx]["id"]
         print(f"Score: {round(score, 3)} | id: {real_id}")
     
+  
     return df.loc[top_positions]
 
 if __name__ == "__main__":
-    main()
+    search_by_text("pantalon", 10)
 
 
 

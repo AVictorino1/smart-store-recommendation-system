@@ -1,0 +1,52 @@
+.exportButton {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    height: 36px;
+    padding: 0 12px;
+    box-sizing: border-box;
+
+    background-color: #FFFFFF;
+    color: #555B65;
+
+    border: 1px solid #E1E3E8;
+    border-radius: 7px;
+
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 500;
+
+    cursor: pointer;
+    white-space: nowrap;
+
+    transition:
+        background-color 0.15s ease,
+        border-color 0.15s ease,
+        color 0.15s ease;
+}
+
+.exportButton span {
+    white-space: nowrap;
+}
+
+.exportButton svg {
+    font-size: 15px;
+    flex-shrink: 0;
+}
+
+.exportButton:hover {
+    background-color: #F6F7F8;
+    border-color: #C9CDD4;
+    color: #202124;
+}
+
+.exportButton:active {
+    background-color: #ECEEF1;
+}
+
+.exportButton:focus-visible {
+    outline: 2px solid rgba(91, 91, 214, 0.35);
+    outline-offset: 3px;
+}
