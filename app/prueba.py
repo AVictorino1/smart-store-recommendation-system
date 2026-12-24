@@ -9,7 +9,7 @@ cursor = conn.cursor()
 
 cursor.execute(
     """
-    SELECT * FROM products
+    PRAGMA table_info(conversation_history);
     """
 )
 

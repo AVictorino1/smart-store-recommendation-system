@@ -4,17 +4,17 @@ from app.database.connection import get_connection
 def map_message(row):
     return dict(row)
 
-def get_conversation_history(phone_number: str, limit: int = 10):
+def get_conversation_history(business_id: int, phone_number: str, limit: int = 10):
     conn = get_connection()
     cursor = conn.cursor()
 
     cursor.execute("""
-        SELECT role, content 
+        SELECT role, content, timestamp 
         FROM conversation_history 
-        WHERE phone_number = ? 
+        WHERE phone_number = ? AND business_id = ? 
         ORDER BY timestamp DESC 
         LIMIT ?
-    """, (phone_number, limit))
+    """, (phone_number, business_id, limit))
 
     rows = cursor.fetchall()
     conn.close()

@@ -40,6 +40,7 @@ function Products({products, loading, error, handleProductDelete, handleProductU
     const [searchBarQuery, setSearchBarQuery] = useState("")
     const { query, aiResults } = useSearch()
 
+    console.log("SE EJECTUTA PRODUCTS")
     const headers = [
         "ID",
         "Nombre",

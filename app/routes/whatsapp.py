@@ -1,15 +1,27 @@
-from fastapi import APIRouter, Request
+from fastapi import APIRouter, Request, Depends, Query
 from fastapi.responses import Response
 from app.services.whatsapp_service import process_message
 import os
 from app.services.product_service import get_product_id
+import app.services.conversation_service
 from twilio.rest import Client
+from app.core.auth import get_current_business_id
+
 
 router = APIRouter()
 
 TWILIO_ACCOUNT_SID = os.getenv("TWILIO_ACCOUNT_SID")
 TWILIO_AUTH_TOKEN = os.getenv("TWILIO_AUTH_TOKEN")
 TWILIO_WHATSAPP_NUMBER = os.getenv("TWILIO_WHATSAPP_NUMBER")  
+
+
+
+
+@router.get("/whatsapp/conversation_history")
+async def conversation_history(phone_number: str = Query(...), business_id: int = Depends(get_current_business_id), limit: int=10):
+    return app.services.conversation_service.get_history(business_id, phone_number, limit)
+
+
 
 @router.post("/whatsapp")
 async def whatsapp_webhook(request: Request):

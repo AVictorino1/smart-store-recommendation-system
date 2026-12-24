@@ -14,7 +14,7 @@ const APP_NAME = "Torino";
 const NAV_ITEMS = [
     { id: "inventory", label: "Inventario", Icon: BsBoxSeam },
     { id: "orders", label: "Pedidos", Icon: BsClipboardCheck },
-    { id: "chatbot", label: "Gestionar chatbot", Icon: FaWhatsapp },
+    { id: "whatsapp", label: "Gestionar chatbot", Icon: FaWhatsapp },
     { id: "stats", label: "Estadísticas", Icon: BsBarChart },
     { id: "settings", label: "Configuración", Icon: BsGear },
 ];
@@ -25,12 +25,14 @@ const CHANNELS = [
     { id: "facebook", label: "Facebook", Icon: FaFacebook, connected: false },
 ];
 
-function Header({ handleProductCreated, handleProductUpdated }) {
+function Header({handleProductCreated, handleProductUpdated, setActiveSectionDashboard }) {
     const [activeSection, setActiveSection] = useState("inventory");
     const [menuOpen, setMenuOpen] = useState(false);
 
     const navigate = useNavigate();
     const menuRef = useRef(null);
+
+    console.log(`Active section: ${activeSection}`)
 
     async function handleLogout() {
         try {
@@ -124,7 +126,7 @@ function Header({ handleProductCreated, handleProductUpdated }) {
                                 type="button"
                                 className={styles.navLink}
                                 aria-current={activeSection === id ? "page" : undefined}
-                                onClick={() => setActiveSection(id)}
+                                onClick={() => {setActiveSection(id); setActiveSectionDashboard(id);}}
                             >
                                 <Icon className={styles.navIcon} />
                                 {label}

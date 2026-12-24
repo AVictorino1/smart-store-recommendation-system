@@ -4,8 +4,8 @@ from app.database.conversation_repository import (
     clear_conversation
 )
 
-def get_history(phone_number: str, limit: int = 10):
-    return get_conversation_history(phone_number, limit)
+def get_history(business_id: int, phone_number: str, limit: int = 10):
+    return get_conversation_history(business_id, phone_number, limit)
 
 def save_user_message(phone_number: str, content: str):
     save_message(phone_number, "user", content)

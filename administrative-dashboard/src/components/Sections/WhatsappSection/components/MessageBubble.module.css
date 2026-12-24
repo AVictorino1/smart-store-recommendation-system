@@ -1,0 +1,63 @@
+.messageContainer{
+    display: flex;
+    flex-direction:column;
+    gap:10px;
+    width:100%;
+    color: black;
+}
+
+.sender{
+    font-size: 10px;
+    font-weight:800;
+}
+
+
+
+.assistant{
+    justify-self: end; 
+    align-self: end;
+
+}
+
+.assistant label{
+    color: green;
+
+}
+
+
+
+.user{
+    justify-self: start; 
+    align-self:start;
+    
+}
+
+.user label{
+    color: rgb(102, 102, 247);
+
+
+}
+
+.message{
+    display:flex;
+    gap: 6px;
+    width: 50%;
+    align-items:center;
+
+}
+
+.messageTxt{
+    background-color: rgba(204, 204, 204, 0.486);
+    border-radius: 7px;
+    font-size:12px;
+    padding: 3px 7px ;
+    width: fit-content;
+
+}
+
+.messageTimestamp{
+    font-size:9px;
+    color: rgb(148, 146, 146);
+
+}
+
